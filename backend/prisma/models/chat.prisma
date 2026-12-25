@@ -1,0 +1,35 @@
+model ChatSession {
+  id        String        @id @default(cuid())
+  userId    String
+  title     String        @default("New nutrition chat")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  ChatMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model ChatMessage {
+  id        String      @id @default(cuid())
+  sessionId String
+  role      String
+  content   String      @db.Text
+  createdAt DateTime    @default(now())
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+}
+
+model ShoppingListItem {
+  id        String   @id @default(cuid())
+  planId    String
+  name      String
+  amount    String   @default("As needed")
+  category  String   @default("Other")
+  checked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  plan      DietPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@index([planId, category])
+}

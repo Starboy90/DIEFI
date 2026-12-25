@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { authenticate } from "../../middleware/authenticate";
+import { validate } from "../../middleware/validate";
+import { chatController } from "./chat.controller";
+import { createSessionSchema, sendMessageSchema, sessionParamsSchema } from "./chat.validation";
+const router=Router();router.use(authenticate);
+router.post("/sessions",validate(createSessionSchema),chatController.create);
+router.get("/sessions/:sessionId/messages",validate(sessionParamsSchema),chatController.messages);
+router.post("/sessions/:sessionId/messages",validate(sendMessageSchema),chatController.send);
+export default router;

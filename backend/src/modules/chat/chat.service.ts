@@ -1,0 +1,7 @@
+import { prisma } from "../../config/prisma";
+import { HttpError } from "../../utils/http-error";
+export const chatService={
+ async createSession(userId:string,title?:string){return prisma.chatSession.create({data:{userId,title:title||"Nutrition chat"}});},
+ async getMessages(userId:string,sessionId:string){const session=await prisma.chatSession.findFirst({where:{id:sessionId,userId},include:{messages:{orderBy:{createdAt:"asc"},take:100}}});if(!session)throw new HttpError(404,"Chat session not found","CHAT_NOT_FOUND");return session.messages;},
+ async sendMessage(userId:string,sessionId:string,content:string){const session=await prisma.chatSession.findFirst({where:{id:sessionId,userId}});if(!session)throw new HttpError(404,"Chat session not found","CHAT_NOT_FOUND");const profile=await prisma.dietProfile.findUnique({where:{userId}});const userMessage=await prisma.chatMessage.create({data:{sessionId,role:"user",content}});const response=profile?`I have your saved ${profile.goal.toLowerCase().replaceAll("_"," ")} goal and ${profile.dietType.toLowerCase().replaceAll("_"," ")} preference in context. I can help you think through meal alternatives and planning. This demo does not provide medical advice.`:"Add your diet profile first so I can use your preferences as context. This demo does not provide medical advice.";const assistantMessage=await prisma.chatMessage.create({data:{sessionId,role:"assistant",content:response}});return {userMessage,assistantMessage};}
+};
