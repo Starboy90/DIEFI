@@ -122,3 +122,4 @@ All protected routes derive the user ID from the verified access token. The clie
 ## Important product note
 
 The diet plan generator and AI assistant in this starter are deterministic demo implementations, not a medical or AI service. Nutrition estimates are illustrative. Add your selected AI provider and licensed nutrition data source on the server before production. Do not use the starter for medical diagnosis, disease treatment or supplement dosing.
+ iussthsi readmd apsl add cs stuy look goofd
